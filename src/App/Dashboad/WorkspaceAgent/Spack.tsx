@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faArrowUp} from "@fortawesome/free-solid-svg-icons/faArrowUp";
 
@@ -16,15 +16,15 @@ function PageHeading({ name }: { name: string }):React.JSX.Element  {
 function AssistantView():React.JSX.Element {
 
     //const [prompt, setPrompt] = useState("");
-    const chats = ["Product strategy", "Meeting recap", "Project planning", "Landing page copy"];
+    const chats = ["Product strategy", "Meeting recap", "Project planning", "Landing page copy", "Product strategy", "Meeting recap", "Project planning", "Landing page copy", "Product strategy", "Meeting recap", "Project planning", "Landing page copy"];
 
     return (
         <section>
-            <PageHeading name="AI Assistant" />
+            <PageHeading name="Spack . AI Assistant" />
             <div className="grid lg:grid-cols-[1fr_260px] gap-4 h-[calc(100%-70px)]">
-                <div className={` p-5 flex flex-col min-h-[540px]`}>
+                <div className={`bg-glass rounded-2xl p-5 flex flex-col min-h-135`}>
                     <h2 className="font-heading font-bold mb-5">Conversation</h2>
-                    <div className="max-w-[650px]">
+                    <div className="max-w-162.5">
                         <p className="font-semibold mb-3">Assistant response</p>
                         <div className="space-y-2">
                             <div className="h-2 rounded-full bg-glass-light w-full" />
@@ -36,17 +36,19 @@ function AssistantView():React.JSX.Element {
                         <div className={` mb-3 p-4 text-sm text-text-muted`}>Your prompt / message</div>
                         <div className={`h-auto p-3 max-h-2/4 flex items-center px-3 border border-border rounded-2xl`}>
                             <textarea placeholder="Ask anything..." className="scrollbar-none h-auto flex-1 bg-transparent outline-none text-sm" />
-                            <button type="button" className="hover:cursor-pointer hover:bg-glass-light transition-all hover:border-none p-2 px-3 rounded-full border border-vasto-blue/40"><FontAwesomeIcon icon={faArrowUp}/></button>
+                            <button type="button" className="hover:cursor-pointer hover:bg-glass-transparent bg-glass-light transition-all hover:border-none p-2 px-3 rounded-full"><FontAwesomeIcon icon={faArrowUp}/></button>
                         </div>
                     </div>
                 </div>
                 <div className={`border border-border rounded-2xl p-4`}>
                     <h2 className="font-heading font-bold mb-4">Recent chats</h2>
-                    {chats.map((chat) => (
-                        <button key={chat} type="button" className="w-full h-16 text-left text-sm border-b border-glass-border text-text-secondary">
-                            <span className="mr-3 h-2 w-2 inline-block rounded-full border border-vasto-cyan" />{chat}
-                        </button>
-                    ))}
+                    <div className={"h-110 overflow-y-scroll scrollbar-thin scrollbar-thumb-cyan-300"}>
+                        {chats.map((chat) => (
+                            <button key={chat} type="button" className="w-full h-16 text-left text-sm border-b border-glass-border text-text-secondary">
+                                <span className="mr-3 h-2 w-2 inline-block rounded-full border border-vasto-cyan" />{chat}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

@@ -8,7 +8,7 @@ import img from "../../assets/Earth.jpeg";
 
 function SheetPlaceholder({ title }: { title: string }): React.JSX.Element {
     return (
-        <div className="py-2">
+        <div className="p-2.5 h-140 w-100">
             <h2 className="font-heading text-lg font-bold">{title} — placeholder content</h2>
             <p className="mt-2 text-sm text-text-muted">
                 Replace this with the {title.toLowerCase()} experience.
@@ -31,7 +31,7 @@ function Dashboard(): React.JSX.Element {
     const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
     const [activeSheetType, setActiveSheetType] = useState<BottomSheetType | null>(null);
 
-    function navigate(view: WorkspaceView) {
+    function navigate(view: WorkspaceView):void {
         setActiveView(view);
         setNavigationOpen(false);
     }
@@ -41,24 +41,24 @@ function Dashboard(): React.JSX.Element {
         setBottomSheetOpen(true);
     }, []);
 
-    const closeBottomSheet = useCallback(() => {
+    const closeBottomSheet:()=>void = useCallback(():void => {
         setBottomSheetOpen(false);
         setActiveSheetType(null);
     }, []);
 
     return (
         <section className="h-dvh w-dvw bg-[#050a16] flex gap-2 p-2 overflow-hidden text-text-primary">
-            <aside className="hidden md:block h-full w-[220px] shrink-0">
+            <aside className="hidden md:block h-full w-55 shrink-0">
                 <Sidebar activeView={activeView} onNavigate={navigate} />
             </aside>
             {navigationOpen && (
-                <aside className="absolute inset-y-2 left-2 z-50 h-[calc(100%-16px)] w-[220px] md:hidden">
+                <aside className="absolute inset-y-2 left-2 z-50 h-[calc(100%-16px)] w-55 md:hidden">
                     <Sidebar activeView={activeView} onNavigate={navigate} />
                 </aside>
             )}
 
-            <main className="min-w-0 h-full flex-1 flex flex-col gap-2">
-                <header className="h-[68px] shrink-0 rounded-panel border border-glass-border bg-glass/70 px-4 flex items-center gap-4">
+            <main className=" w-full h-full flex-1 flex flex-col gap-2">
+                <header className="h-17 shrink-0 rounded-panel border border-glass-border bg-glass/70 px-4 flex items-center gap-4">
                     <button
                         type="button"
                         className="md:hidden h-10 w-10 rounded-input border border-glass-border"
@@ -67,12 +67,12 @@ function Dashboard(): React.JSX.Element {
                     >
                         =
                     </button>
-                    <label className="relative flex-1 max-w-[520px]">
+                    <label className="relative flex-1 max-w-130">
                         <FontAwesomeIcon icon={faSearch} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
                         <input
                             type="search"
                             placeholder="Search anything..."
-                            className="h-11 w-full rounded-input border border-glass-border bg-[#0b1428] pl-11 pr-4 text-sm text-text-primary outline-none focus:border-vasto-blue"
+                            className="h-11 w-full rounded-full border border-glass-border bg-[#0b1428] pl-11 pr-4 text-sm text-text-primary outline-none focus:border-vasto-blue"
                         />
                     </label>
                     <div className="ml-auto flex items-center gap-3">

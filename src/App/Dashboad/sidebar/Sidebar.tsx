@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faRobot, faCode, faVideo, faComments, faFileLines, faFolder, faEllipsis, faDollar } from "@fortawesome/free-solid-svg-icons";
 import logo from "../../../assets/brand/vasto-transparent.png";
 
-export type WorkspaceView = "Home" | "AI Assistant" | "Code Editor" | "Video Meetings" | "Group Chat" | "Documents" | "Projects" | "More";
+export type WorkspaceView = "Home" | "Spack" | "Code Editor" | "Video Meetings" | "Group Chat" | "Documents" | "Projects" | "More";
 
 type SidebarProps = {
     activeView: WorkspaceView;
@@ -12,7 +12,7 @@ type SidebarProps = {
 
 const navItems: Array<{ label: WorkspaceView; icon: typeof faHouse }> = [
     { label: "Home", icon: faHouse },
-    { label: "AI Assistant", icon: faRobot },
+    { label: "Spack", icon: faRobot },
     { label: "Code Editor", icon: faCode },
     { label: "Video Meetings", icon: faVideo },
     { label: "Group Chat", icon: faComments },
@@ -24,7 +24,7 @@ const navItems: Array<{ label: WorkspaceView; icon: typeof faHouse }> = [
 function Sidebar({ activeView, onNavigate }: SidebarProps): React.JSX.Element {
     return (
         <div className="h-full rounded-panel border border-glass-border bg-glass/75 p-3 flex flex-col">
-            <div className="h-[68px] flex items-center gap-3 px-2">
+            <div className="h-17 flex items-center gap-3 px-2">
                 <img src={logo} alt="Vasto" className="h-10 w-10" />
                 <div>
                     <h1 className="font-heading text-lg font-bold">VASTO</h1>
@@ -38,7 +38,7 @@ function Sidebar({ activeView, onNavigate }: SidebarProps): React.JSX.Element {
                     <button
                         key={label}
                         type="button"
-                        onClick={() => onNavigate(label)}
+                        onClick={():void => onNavigate(label)}
                         className={`w-full h-11 px-3 rounded-input flex items-center gap-3 text-sm transition-colors hover:cursor-pointer ${
                             activeView === label
                                 ? "border border-vasto-blue/50 bg-vasto-blue/20 text-white"
