@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import HomeView from "./HomePage/Home";
+import AssistantView from "./WorkspaceAgent/Spack"
 import { faArrowRight, faPlus, faMicrophone, faShareNodes, faComments, faPaperPlane, faFolder, faBell, faCalendar, faCode } from "@fortawesome/free-solid-svg-icons";
 import type { WorkspaceView } from "./sidebar/Sidebar";
 
@@ -23,47 +24,6 @@ function PageHeading({ name }: { name: string }) {
     );
 }
 
-
-
-function AssistantView() {
-    const [prompt, setPrompt] = useState("");
-    const chats = ["Product strategy", "Meeting recap", "Project planning", "Landing page copy"];
-
-    // TODO: Replace with real data from backend
-    return (
-        <section>
-            <PageHeading name="AI Assistant" />
-            <div className="grid lg:grid-cols-[1fr_260px] gap-4 h-[calc(100%-70px)]">
-                <div className={`${panel} p-5 flex flex-col min-h-[540px]`}>
-                    <h2 className="font-heading font-bold mb-5">Conversation</h2>
-                    <div className="max-w-[650px]">
-                        <p className="font-semibold mb-3">Assistant response</p>
-                        <div className="space-y-2">
-                            <div className="h-2 rounded-full bg-glass-light w-full" />
-                            <div className="h-2 rounded-full bg-glass-light w-5/6" />
-                            <div className="h-2 rounded-full bg-glass-light w-4/6" />
-                        </div>
-                    </div>
-                    <div className="mt-auto">
-                        <div className={`${panel} mb-3 p-4 text-sm text-text-muted`}>Your prompt / message</div>
-                        <div className={`${panel} h-14 flex items-center px-3`}>
-                            <input value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="Ask anything..." className="flex-1 bg-transparent outline-none text-sm" />
-                            <button type="button" className="h-9 px-4 rounded-input border border-vasto-blue/40">Send</button>
-                        </div>
-                    </div>
-                </div>
-                <div className={`${panel} p-4`}>
-                    <h2 className="font-heading font-bold mb-4">Recent chats</h2>
-                    {chats.map((chat) => (
-                        <button key={chat} type="button" className="w-full h-16 text-left text-sm border-b border-glass-border text-text-secondary">
-                            <span className="mr-3 h-2 w-2 inline-block rounded-full border border-vasto-cyan" />{chat}
-                        </button>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
 
 function CodeView() {
     // TODO: Replace with real data from backend

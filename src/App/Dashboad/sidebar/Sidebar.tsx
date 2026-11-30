@@ -39,7 +39,7 @@ function Sidebar({ activeView, onNavigate }: SidebarProps): React.JSX.Element {
                         key={label}
                         type="button"
                         onClick={() => onNavigate(label)}
-                        className={`w-full h-11 px-3 rounded-input flex items-center gap-3 text-sm transition-colors ${
+                        className={`w-full h-11 px-3 rounded-input flex items-center gap-3 text-sm transition-colors hover:cursor-pointer ${
                             activeView === label
                                 ? "border border-vasto-blue/50 bg-vasto-blue/20 text-white"
                                 : "border border-transparent text-text-secondary hover:bg-surface-tertiary hover:text-white"
@@ -54,7 +54,7 @@ function Sidebar({ activeView, onNavigate }: SidebarProps): React.JSX.Element {
             <div className="mt-auto rounded-input border border-glass-border bg-[#09142a] p-3">
                 <p className="text-sm font-semibold">Pro workspace</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-text-muted">Unlock AI agents, unlimited documents and team groups.</p>
-                <button type="button" className="mt-3 h-9 w-full rounded-input bg-vasto-blue/15 border border-vasto-blue/30 text-sm">
+                <button type="button" className="mt-3 h-9 w-full rounded-input bg-vasto-blue/15 border border-vasto-blue/30 text-sm cursor-pointer hover:-translate-y-1.5 transition-transform">
                     <FontAwesomeIcon icon={faDollar} className="mr-2" /> Upgrade now
                 </button>
             </div>
