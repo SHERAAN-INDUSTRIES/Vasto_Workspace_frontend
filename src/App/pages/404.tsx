@@ -7,7 +7,7 @@ import {useGSAP} from "@gsap/react";
 function FourOhFour():React.JSX.Element {
     const containerRef:RefObject<null> = useRef(null);
     useGSAP(():void => {
-        let time = gsap.timeline({yoyo:true})
+        let time = gsap.timeline({yoyo:true, repeat:-1,})
         time.from(".astronut", {
             x: "200%",
             y: "-25%",
@@ -18,7 +18,6 @@ function FourOhFour():React.JSX.Element {
                 x: "400%",
                 y: "50%",
                 duration: 200,
-                delay: 1
             }).then()
     },{scope:containerRef})
     return (

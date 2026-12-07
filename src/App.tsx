@@ -5,7 +5,7 @@ import Loader from './App/index'
 import LoadingPage from "./App/pages/LoadingPage.jsx.tsx";
 import FourOhFour from "./App/pages/404.tsx";
 import OnMobile from "./App/pages/ResponiveMedia.jsx.tsx";
-import Dashboard from "./App/Dashboad/Dashboad.tsx";
+import Dashboard from "./App/Dashboard/Dashboard.tsx";
 
 function App():React.JSX.Element {
 

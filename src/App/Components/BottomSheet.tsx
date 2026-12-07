@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 
 type BottomSheetProps = {
     isOpen: boolean;
@@ -14,26 +14,6 @@ function BottomSheet({
     ariaLabel = "Bottom sheet",
 }: BottomSheetProps): React.JSX.Element | null {
     const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-    useEffect(() => {
-        if (!isOpen) return;
-
-        const previouslyFocused = document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null;
-        closeButtonRef.current?.focus();
-
-        function handleKeyDown(event: KeyboardEvent) {
-            if (event.key === "Escape") onClose();
-        }
-
-        document.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            document.removeEventListener("keydown", handleKeyDown);
-            previouslyFocused?.focus();
-        };
-    }, [isOpen, onClose]);
 
     if (!isOpen) return null;
 
@@ -52,10 +32,14 @@ function BottomSheet({
                 aria-label={ariaLabel}
                 className="relative z-10 max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-glass-border bg-[#091225] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-16px_60px_rgba(0,0,0,0.5)] motion-safe:animate-[bottom-sheet-enter_240ms_ease-out]"
                 onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => {
+                    if (event.key === "Escape") onClose();
+                }}
             >
                 <button
                     ref={closeButtonRef}
                     type="button"
+                    autoFocus
                     aria-label="Close bottom sheet"
                     onClick={onClose}
                     className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-glass-border text-xl text-text-secondary transition-colors hover:bg-surface-tertiary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-vasto-blue"

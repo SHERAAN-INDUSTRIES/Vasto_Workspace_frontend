@@ -35,3 +35,4 @@ Reusable dashboard components belong in `src/App/Components/`. The content-agnos
 2. List the screens and components you plan to change or create.
 3. Confirm the plan before writing code.
 4. Inspect existing files and worktree changes, then extend the current implementation.
+5. Ask the path directory in where to save the JSX components

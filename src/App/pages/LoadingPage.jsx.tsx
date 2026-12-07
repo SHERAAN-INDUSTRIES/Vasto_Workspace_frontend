@@ -8,6 +8,7 @@ gsap.registerPlugin(SplitText)
 
 function LoadingPage():React.JSX.Element{
     const container:RefObject<null> = useRef(null);
+
     useGSAP(():void=>{
         let split = SplitText.create(".loader",{type:"chars"})
         gsap.from(split.chars,{
@@ -20,6 +21,7 @@ function LoadingPage():React.JSX.Element{
             yoyo:true
         })
     },{scope:container})
+
     return (
         <>
             <section ref={container} className="h-dvh w-dvw bg-background-dark overflow-hidden">

@@ -15,6 +15,15 @@
 }
 
 @theme {
+    --color-ds-surface: #091225;
+    --color-ds-raised: #101E38;
+    --color-ds-border: #263F68;
+    --color-ds-primary: #F8FAFF;
+    --color-ds-muted: #8192B2;
+    --color-ds-accent: #087BFF;
+    --color-ds-danger: #FF5368;
+    --color-ds-success: #22C985;
+    --radius-ds-card: 0.75rem;
 
     /* ==============================
        BRAND COLORS
