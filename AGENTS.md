@@ -30,6 +30,8 @@ The human developer owns all backend integration, authentication (including the 
 
 Reusable dashboard components belong in `src/App/Components/`. The content-agnostic `BottomSheet` component lives there and is mounted once at the dashboard layout level so it can be used from any dashboard tab. Its parent controls open state and injects content.
 
+Page-specific dashboard components may be colocated under that screen's folder (for example, `HomePage/components/`); components shared across screens remain in `src/App/Components/`.
+
 ## Component tests
 
 Use Vitest with jsdom and React Testing Library for client-side component tests. Mock browser-only APIs such as media devices; tests must not require a backend or physical device. Run the suite with `npm test`.
