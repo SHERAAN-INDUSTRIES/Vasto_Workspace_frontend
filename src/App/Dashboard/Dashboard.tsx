@@ -22,11 +22,10 @@ function SheetPlaceholder({ title }: { title: string }): React.JSX.Element {
 }
 
 // TODO: Developer to replace these placeholder elements with real bottom sheet content per trigger.
-const bottomSheetContent: Record<BottomSheetType, React.ReactElement> = {
+const bottomSheetContent: Partial<Record<BottomSheetType, React.ReactElement>> = {
     uploadFiles: <SheetPlaceholder title="Upload files" />,
     createMeeting: <CreateMeetingSheet />,
     joinMeeting: <JoinMeetingSheet />,
-    createChatServer: <CreateServerSheet />,
     inviteChatMembers: <InviteSheet />,
     createProject: <SheetPlaceholder title="Create project" />,
 };
@@ -94,7 +93,12 @@ function Dashboard(): React.JSX.Element {
                 </div>
             </main>
             <BottomSheet isOpen={bottomSheetOpen} onClose={closeBottomSheet} ariaLabel="Workspace action">
-                {activeSheetType ? bottomSheetContent[activeSheetType] : null}
+                {/* [CHAT-IMPL] The Groups sheet reports successful optimistic creation so it can close. */}
+                {activeSheetType === "createChatServer"
+                    ? <CreateServerSheet onCreated={closeBottomSheet} />
+                    : activeSheetType
+                        ? bottomSheetContent[activeSheetType]
+                        : null}
             </BottomSheet>
         </section>
     );

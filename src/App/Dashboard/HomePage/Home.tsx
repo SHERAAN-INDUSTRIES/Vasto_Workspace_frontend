@@ -23,7 +23,7 @@ function HomeView({ onOpenSheet, onNavigate }: Pick<Props, "onOpenSheet" | "onNa
                 <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-vasto-cyan">Your workspace</p>
-                        <h1 className="font-heading text-2xl font-bold md:text-3xl">Welcome back, Promise 👋</h1>
+                        <h1 className="font-heading text-2xl font-bold md:text-3xl">Welcome back, Promise </h1>
                         <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary">Everything you need for your projects, meetings, files, and conversations is ready below.</p>
                     </div>
                     <button type="button" onClick={() => onOpenSheet("createProject")} className="h-11 shrink-0 rounded-ds-card border border-vasto-blue/50 bg-vasto-blue px-4 text-sm font-semibold text-white transition-all hover:bg-vasto-electric active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-accent">

@@ -1,12 +1,71 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faEllipsis, faPlus, faUserPlus } from "@fortawesome/free-solid-svg-icons";
 import type { BottomSheetType } from "../DashboardViews.tsx";
 import GroupContainer from "./group/group";
 import Button from "../ui/Button";
+import GroupChatPanel from "./GroupChatPanel";
+import {
+    CHAT_GROUP_CREATED_EVENT,
+    DEFAULT_CHAT_GROUPS,
+    isChatGroupValue,
+    loadChatGroups,
+    persistChatGroup,
+    type ChatGroup,
+} from "./chatStorage";
+import { socketClient } from "./socketClient";
+
+function readInitialGroups(): { groups: ChatGroup[]; error: string | null } {
+    try {
+        return { groups: loadChatGroups(), error: null };
+    } catch (error) {
+        return {
+            groups: DEFAULT_CHAT_GROUPS,
+            error: error instanceof Error ? error.message : "Could not load saved chat groups.",
+        };
+    }
+}
 
 function ChatView({ onOpenSheet }: { onOpenSheet: (type: BottomSheetType) => void }): React.JSX.Element {
     const [privateMember, setPrivateMember] = useState<string | null>(null);
+    const [initialGroupState] = useState(readInitialGroups);
+    const [groups, setGroups] = useState<ChatGroup[]>(initialGroupState.groups);
+    const [selectedGroup, setSelectedGroup] = useState<ChatGroup>(initialGroupState.groups[0] ?? DEFAULT_CHAT_GROUPS[0]);
+    const [groupError, setGroupError] = useState<string | null>(initialGroupState.error);
+
+    // [CHAT-IMPL] Restore local group metadata and join optimistically created or broadcast groups.
+    useEffect(() => {
+        const adoptGroup = (group: ChatGroup) => {
+            try {
+                persistChatGroup(group);
+                setGroups((current) => current.some((existing) => existing.id === group.id)
+                    ? current.map((existing) => existing.id === group.id ? group : existing)
+                    : [...current, group]);
+                setSelectedGroup(group);
+                setGroupError(null);
+            } catch (error) {
+                setGroupError(error instanceof Error ? error.message : "Could not save the chat group.");
+            }
+        };
+        const onLocalGroupCreated = (event: Event) => {
+            const detail: unknown = event instanceof CustomEvent ? event.detail : null;
+            if (isChatGroupValue(detail)) {
+                adoptGroup(detail);
+            }
+        };
+        const onRemoteGroupCreated = (group: unknown) => {
+            if (isChatGroupValue(group)) {
+                adoptGroup(group);
+            }
+        };
+
+        window.addEventListener(CHAT_GROUP_CREATED_EVENT, onLocalGroupCreated);
+        socketClient.on("group_created", onRemoteGroupCreated);
+        return () => {
+            window.removeEventListener(CHAT_GROUP_CREATED_EVENT, onLocalGroupCreated);
+            socketClient.off("group_created", onRemoteGroupCreated);
+        };
+    }, []);
 
     if (privateMember) {
         return (
@@ -22,7 +81,7 @@ function ChatView({ onOpenSheet }: { onOpenSheet: (type: BottomSheetType) => voi
                     </div>
                     <Button iconOnly variant="ghost" className="ml-auto" aria-label="Private chat menu"><FontAwesomeIcon icon={faEllipsis} /></Button>
                 </header>
-                <GroupContainer privateMember={privateMember} />
+                <GroupContainer />
             </section>
         );
     }
@@ -34,16 +93,23 @@ function ChatView({ onOpenSheet }: { onOpenSheet: (type: BottomSheetType) => voi
                     <h2 className="font-heading text-sm font-bold">Workspace</h2>
                     <Button iconOnly variant="ghost" onClick={() => onOpenSheet("createChatServer")} aria-label="Create server"><FontAwesomeIcon icon={faPlus} /></Button>
                 </div>
-                <button type="button" className="flex h-10 w-full items-center rounded-ds-card border border-vasto-blue/40 bg-vasto-blue/15 px-3 text-sm text-ds-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-accent"># general</button>
-                <button type="button" className="mt-1 flex h-10 w-full items-center rounded-ds-card px-3 text-sm text-ds-muted hover:bg-ds-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-accent"># development</button>
-                <button type="button" className="mt-1 flex h-10 w-full items-center rounded-ds-card px-3 text-sm text-ds-muted hover:bg-ds-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-accent"># design</button>
-                <button type="button" className="mt-1 flex h-10 w-full items-center rounded-ds-card px-3 text-sm text-ds-muted hover:bg-ds-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-accent"># random</button>
+                {groups.map((group) => (
+                    <button
+                        type="button"
+                        key={group.id}
+                        onClick={() => setSelectedGroup(group)}
+                        className={`mt-1 flex h-10 w-full items-center rounded-ds-card px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ds-accent ${selectedGroup.id === group.id ? "border border-vasto-blue/40 bg-vasto-blue/15 text-ds-primary" : "text-ds-muted hover:bg-ds-raised"}`}
+                    >
+                        # {group.name}
+                    </button>
+                ))}
+                {groupError ? <p role="alert" className="mt-3 text-xs text-ds-danger">{groupError}</p> : null}
             </aside>
 
             <div className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface">
                 <header className="flex h-16 items-center gap-3 border-b border-ds-border px-4">
                     <div>
-                        <h2 className="font-heading text-base font-bold"># general</h2>
+                        <h2 className="font-heading text-base font-bold"># {selectedGroup.name}</h2>
                         <p className="text-xs text-ds-muted">12 members</p>
                     </div>
                     <Button variant="ghost" onClick={() => onOpenSheet("inviteChatMembers")} className="ml-auto">
@@ -51,7 +117,7 @@ function ChatView({ onOpenSheet }: { onOpenSheet: (type: BottomSheetType) => voi
                     </Button>
                     <Button iconOnly variant="ghost" aria-label="Channel menu"><FontAwesomeIcon icon={faEllipsis} /></Button>
                 </header>
-                <GroupContainer />
+                <GroupChatPanel key={selectedGroup.id} group={selectedGroup} />
             </div>
 
             <aside className="rounded-ds-card border border-ds-border bg-ds-surface p-4 max-lg:hidden">

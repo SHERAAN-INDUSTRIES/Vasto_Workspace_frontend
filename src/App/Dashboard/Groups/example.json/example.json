@@ -1,0 +1,16 @@
+{
+  "id": "msg_001",
+  "type": "text",
+  "sender": {
+    "id": "user_1024",
+    "name": "Alice",
+    "profileImage": "https://cdn.example.com/avatars/user_1024.jpg"
+  },
+  "room": {
+    "id": "room_7f3a9b2c",
+    "name": "general-chat"
+  },
+  "text": "Hey everyone, are we still on for the call at 3 PM?",
+  "status": "sent",
+  "dateSent": "2024-06-15T14:22:07.482Z"
+}
