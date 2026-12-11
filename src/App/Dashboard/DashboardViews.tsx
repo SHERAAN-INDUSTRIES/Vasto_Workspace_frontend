@@ -20,7 +20,7 @@ type Props = {
 export default function DashboardViews({ activeView, onOpenSheet, onNavigate }: Props): React.JSX.Element {
     if (activeView === "Spack") return <AssistantView />;
     if (activeView === "Code Editor") return <CodeView />;
-    if (activeView === "Video Meetings") return <MeetingsView onOpenSheet={onOpenSheet} />;
+    if (activeView === "Video Meetings") return <MeetingsView />;
     if (activeView === "Group Chat") return <ChatView onOpenSheet={onOpenSheet} />;
     if (activeView === "Documents") return <DocumentsView onOpenSheet={onOpenSheet} />;
     if (activeView === "Projects") return <ProjectsView onOpenSheet={onOpenSheet} />;

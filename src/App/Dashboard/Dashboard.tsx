@@ -31,7 +31,9 @@ const bottomSheetContent: Partial<Record<BottomSheetType, React.ReactElement>> =
 };
 
 function Dashboard(): React.JSX.Element {
-    const [activeView, setActiveView] = useState<WorkspaceView>("Home");
+    const [activeView, setActiveView] = useState<WorkspaceView>(() =>
+        new URLSearchParams(window.location.search).has("meeting") ? "Video Meetings" : "Home",
+    );
     const [navigationOpen, setNavigationOpen] = useState(false);
     const [bottomSheetOpen, setBottomSheetOpen] = useState(false);
     const [activeSheetType, setActiveSheetType] = useState<BottomSheetType | null>(null);
@@ -62,7 +64,7 @@ function Dashboard(): React.JSX.Element {
                 </aside>
             )}
 
-            <main className=" w-full h-full flex-1 flex flex-col gap-2">
+            <main className=" w-full h-full flex-1 flex flex-col gap-2 overflow-hidden">
                 <header className="h-17 shrink-0 rounded-panel border border-glass-border bg-glass/70 px-4 flex items-center gap-4">
                     <button
                         type="button"
@@ -88,9 +90,10 @@ function Dashboard(): React.JSX.Element {
                     </div>
                 </header>
 
-                <div className="min-h-0 flex-1 overflow-y-auto scrollbar-none">
+                <div className="min-h-0 flex-1 overflow-hidden scrollbar-none">
                     <DashboardViews activeView={activeView} onOpenSheet={openBottomSheet} onNavigate={navigate} />
                 </div>
+                
             </main>
             <BottomSheet isOpen={bottomSheetOpen} onClose={closeBottomSheet} ariaLabel="Workspace action">
                 {/* [CHAT-IMPL] The Groups sheet reports successful optimistic creation so it can close. */}
